@@ -122,7 +122,7 @@ test("online board generation is deterministic and coordinate parsing respects b
   assert.equal(indexForCoordinate("E5", 4), -1);
 });
 
-test("monthly events unlock from Halloween through May and keep 80 percent themed boards", () => {
+test("monthly events unlock from Halloween through June and keep 80 percent themed boards", () => {
   const october = eventThemeForMonth(10);
   const november = eventThemeForMonth(11);
   const december = eventThemeForMonth(12);
@@ -131,6 +131,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   const march = eventThemeForMonth(3);
   const april = eventThemeForMonth(4);
   const may = eventThemeForMonth(5);
+  const june = eventThemeForMonth(6);
   const octoberIds = new Set(october.panelIds);
   const novemberIds = new Set(november.panelIds);
   const decemberIds = new Set(december.panelIds);
@@ -139,6 +140,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   const marchIds = new Set(march.panelIds);
   const aprilIds = new Set(april.panelIds);
   const mayIds = new Set(may.panelIds);
+  const juneIds = new Set(june.panelIds);
   const octoberEnd = new Date("2026-10-31T14:59:59.000Z");
   const novemberStart = new Date("2026-10-31T15:00:00.000Z");
   const decemberStart = new Date("2026-11-30T15:00:00.000Z");
@@ -147,6 +149,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   const marchStart = new Date("2027-02-28T15:00:00.000Z");
   const aprilStart = new Date("2027-03-31T15:00:00.000Z");
   const mayStart = new Date("2027-04-30T15:00:00.000Z");
+  const juneStart = new Date("2027-05-31T15:00:00.000Z");
 
   assert.equal(october.label, "ハロウィン盤");
   assert.equal(october.icon, "🎃");
@@ -164,6 +167,8 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   assert.equal(april.icon, "🌸");
   assert.equal(may.label, "こどもの日・新緑盤");
   assert.equal(may.icon, "🎏");
+  assert.equal(june.label, "梅雨・ジューンブライド盤");
+  assert.equal(june.icon, "☔");
   assert.equal(november.panelIds.length, 23);
   assert.equal(december.panelIds.length, 22);
   assert.equal(january.panelIds.length, 22);
@@ -171,6 +176,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   assert.equal(march.panelIds.length, 22);
   assert.equal(april.panelIds.length, 22);
   assert.equal(may.panelIds.length, 22);
+  assert.equal(june.panelIds.length, 22);
 
   assert.deepEqual(december.readingOverrides, {
     deer: ["トナカイ"],
@@ -208,6 +214,15 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
     tent: ["ゴールデンウィーク"],
     bicycle: [{ display: "サイクリング", reading: "サイクリング" }],
   });
+  assert.deepEqual(june.readingOverrides, {
+    rainbow: [{ display: "雨上がり", reading: "あめあがり" }],
+    wedding: ["ジューンブライド"],
+    ring: [{ display: "結婚指輪", reading: "けっこんゆびわ" }],
+    bouquet: ["ブーケトス"],
+    "birthday-cake": ["ウェディングケーキ"],
+    camera: [{ display: "記念撮影", reading: "きねんさつえい" }],
+    dove: [{ display: "祝福", reading: "しゅくふく" }],
+  });
 
   assert.equal(currentTokyoMonth(octoberEnd), 10);
   assert.equal(currentTokyoMonth(novemberStart), 11);
@@ -217,6 +232,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   assert.equal(currentTokyoMonth(marchStart), 3);
   assert.equal(currentTokyoMonth(aprilStart), 4);
   assert.equal(currentTokyoMonth(mayStart), 5);
+  assert.equal(currentTokyoMonth(juneStart), 6);
   assert.equal(currentEventTheme(octoberEnd)?.month, 10);
   assert.equal(currentEventTheme(novemberStart)?.month, 11);
   assert.equal(currentEventTheme(decemberStart)?.month, 12);
@@ -225,19 +241,22 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   assert.equal(currentEventTheme(marchStart)?.month, 3);
   assert.equal(currentEventTheme(aprilStart)?.month, 4);
   assert.equal(currentEventTheme(mayStart)?.month, 5);
+  assert.equal(currentEventTheme(juneStart)?.month, 6);
 
   assert.deepEqual(availableEventThemes(octoberEnd).map((theme) => theme.month), [10]);
-  assert.deepEqual(upcomingEventThemes(octoberEnd).map((theme) => theme.month), [11, 12, 1, 2, 3, 4, 5]);
-  assert.deepEqual(upcomingEventThemes(novemberStart).map((theme) => theme.month), [12, 1, 2, 3, 4, 5]);
-  assert.deepEqual(upcomingEventThemes(decemberStart).map((theme) => theme.month), [1, 2, 3, 4, 5]);
-  assert.deepEqual(upcomingEventThemes(januaryStart).map((theme) => theme.month), [2, 3, 4, 5]);
-  assert.deepEqual(upcomingEventThemes(februaryStart).map((theme) => theme.month), [3, 4, 5]);
-  assert.deepEqual(upcomingEventThemes(marchStart).map((theme) => theme.month), [4, 5]);
-  assert.deepEqual(upcomingEventThemes(aprilStart).map((theme) => theme.month), [5]);
-  assert.deepEqual(upcomingEventThemes(mayStart).map((theme) => theme.month), []);
+  assert.deepEqual(upcomingEventThemes(octoberEnd).map((theme) => theme.month), [11, 12, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(novemberStart).map((theme) => theme.month), [12, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(decemberStart).map((theme) => theme.month), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(januaryStart).map((theme) => theme.month), [2, 3, 4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(februaryStart).map((theme) => theme.month), [3, 4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(marchStart).map((theme) => theme.month), [4, 5, 6]);
+  assert.deepEqual(upcomingEventThemes(aprilStart).map((theme) => theme.month), [5, 6]);
+  assert.deepEqual(upcomingEventThemes(mayStart).map((theme) => theme.month), [6]);
+  assert.deepEqual(upcomingEventThemes(juneStart).map((theme) => theme.month), []);
   assert.deepEqual(archivedEventThemes(marchStart).map((theme) => theme.month), [10, 11, 12, 1, 2]);
   assert.deepEqual(archivedEventThemes(aprilStart).map((theme) => theme.month), [10, 11, 12, 1, 2, 3]);
   assert.deepEqual(archivedEventThemes(mayStart).map((theme) => theme.month), [10, 11, 12, 1, 2, 3, 4]);
+  assert.deepEqual(archivedEventThemes(juneStart).map((theme) => theme.month), [10, 11, 12, 1, 2, 3, 4, 5]);
 
   const october4a = createOnlineGame(202610, 4, "O", 3, "EVENT-A", "event", 10);
   const october4b = createOnlineGame(202610, 4, "O", 3, "EVENT-B", "event", 10);
@@ -256,6 +275,8 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   const april5 = makeBoard(202704, 5, "event", 4).board;
   const may4 = createOnlineGame(202705, 4, "O", 3, "EVENT-MAY", "event", 5);
   const may5 = makeBoard(202705, 5, "event", 5).board;
+  const june4 = createOnlineGame(202706, 4, "O", 3, "EVENT-JUN", "event", 6);
+  const june5 = makeBoard(202706, 5, "event", 6).board;
   const findEventPanel = (month, id) => {
     for (let seed = 1; seed <= 200; seed += 1) {
       const panel = makeBoard(seed, 5, "event", month).board.find((item) => item.id === id);
@@ -282,6 +303,7 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
     [march4.board, march5, marchIds],
     [april4.board, april5, aprilIds],
     [may4.board, may5, mayIds],
+    [june4.board, june5, juneIds],
   ]) {
     assert.equal(board4.filter((panel) => ids.has(panel.id)).length, 13);
     assert.equal(board5.filter((panel) => ids.has(panel.id)).length, 20);
@@ -299,11 +321,21 @@ test("monthly events unlock from Halloween through May and keep 80 percent theme
   assert.equal(readingValues(findEventPanel(5, "bouquet")).includes("ははのひ"), true);
   assert.equal(readingValues(findEventPanel(5, "tent")).includes("ゴールデンウィーク"), true);
   assert.equal(readingValues(findEventPanel(5, "bicycle")).includes("サイクリング"), true);
+  assert.equal(readingValues(findEventPanel(6, "rainbow")).includes("あめあがり"), true);
+  assert.equal(readingValues(findEventPanel(6, "wedding")).includes("ジューンブライド"), true);
+  assert.equal(readingValues(findEventPanel(6, "ring")).includes("けっこんゆびわ"), true);
+  assert.equal(readingValues(findEventPanel(6, "bouquet")).includes("ブーケトス"), true);
+  assert.equal(readingValues(findEventPanel(6, "birthday-cake")).includes("ウェディングケーキ"), true);
+  assert.equal(readingValues(findEventPanel(6, "camera")).includes("きねんさつえい"), true);
+  assert.equal(readingValues(findEventPanel(6, "dove")).includes("しゅくふく"), true);
 
   assert.equal(readingValues(findNormalPanel("school")).includes("そつぎょうしき"), false);
   assert.equal(readingValues(findNormalPanel("school")).includes("にゅうがくしき"), false);
   assert.equal(readingValues(findNormalPanel("bouquet")).includes("ははのひ"), false);
-  assert.equal(makeBoard(202705, 4, "normal", 5).eventTheme, null);
+  assert.equal(readingValues(findNormalPanel("wedding")).includes("ジューンブライド"), false);
+  assert.equal(readingValues(findNormalPanel("ring")).includes("けっこんゆびわ"), false);
+  assert.equal(readingValues(findNormalPanel("dove")).includes("しゅくふく"), false);
+  assert.equal(makeBoard(202706, 4, "normal", 6).eventTheme, null);
 });
 
 test("a formal reading is accepted by the server without an opponent judgement", () => {
