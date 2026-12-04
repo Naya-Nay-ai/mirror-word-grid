@@ -1045,6 +1045,10 @@ label > span,
   --event-button-bg: linear-gradient(135deg, #2f6a52, #58a06f 55%, #e2b849);
   --event-button-subtext: #f4fff7;
 }
+.event-title-button.event-month-6 {
+  --event-button-bg: linear-gradient(135deg, #416b82, #6f94a6 54%, #d9b7cf);
+  --event-button-subtext: #f5fbff;
+}
 .event-setup-banner {
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);
