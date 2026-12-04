@@ -1033,6 +1033,18 @@ label > span,
   --event-button-bg: linear-gradient(135deg, #5d2537, #a63f62 56%, #d58a75);
   --event-button-subtext: #fff0f3;
 }
+.event-title-button.event-month-3 {
+  --event-button-bg: linear-gradient(135deg, #7f4055, #c76c83 56%, #e6b98d);
+  --event-button-subtext: #fff6f7;
+}
+.event-title-button.event-month-4 {
+  --event-button-bg: linear-gradient(135deg, #4f6f4b, #89a866 54%, #e2a5b6);
+  --event-button-subtext: #f7fff2;
+}
+.event-title-button.event-month-5 {
+  --event-button-bg: linear-gradient(135deg, #2f6a52, #58a06f 55%, #e2b849);
+  --event-button-subtext: #f4fff7;
+}
 .event-setup-banner {
   display: grid;
   grid-template-columns: 54px minmax(0, 1fr);

@@ -154,4 +154,20 @@ export const PANELS: Panel[] = [
   { id: "love-letter", icon: "💌", name: "ラブレター", category: "物", readings: ["ラブレター", "てがみ", { display: "恋文", reading: "こいぶみ" }], visualDescription: "ハートの印が付いた封筒の絵文字" },
   { id: "rose", icon: "🌹", name: "ばら", category: "植物", readings: ["ばら", "ローズ", "あかいばら"], visualDescription: "赤い一輪のばらの絵文字" },
 
+  { id: "hina-dolls", icon: "🎎", name: "ひな人形", category: "季節", readings: ["ひなまつり", { display: "雛人形", reading: "ひなにんぎょう" }, "おひなさま", "ひなかざり"], visualDescription: "ひな祭りの男女一対の人形の絵文字" },
+  { id: "peach", icon: "🍑", name: "もも", category: "食べ物", readings: ["もも", "ピーチ", "くだもの", "フルーツ", { display: "桃の節句", reading: "もものせっく" }], visualDescription: "葉のついた一個の桃の絵文字" },
+  { id: "dango", icon: "🍡", name: "だんご", category: "食べ物", readings: ["だんご", "おだんご", { display: "花見団子", reading: "はなみだんご" }, "くしだんご"], visualDescription: "串に刺さった三色の団子の絵文字" },
+  { id: "bouquet", icon: "💐", name: "はなたば", category: "植物", readings: ["はなたば", "ブーケ", "おはな", "ギフト"], visualDescription: "複数の花を束ねた花束の絵文字" },
+  { id: "school", icon: "🏫", name: "がっこう", category: "場所", readings: [{ display: "学校", reading: "がっこう" }, "スクール", { display: "校舎", reading: "こうしゃ" }], visualDescription: "校舎を表す学校の建物の絵文字" },
+  { id: "backpack", icon: "🎒", name: "リュック", category: "日用品", readings: ["リュック", "バックパック", "ランドセル"], visualDescription: "背負うための肩ひもが付いたかばんの絵文字" },
+  { id: "seedling", icon: "🌱", name: "めばえ", category: "植物", readings: ["めばえ", "しんめ", "スプラウト", "わかば"], visualDescription: "土から出た二枚葉の若い芽の絵文字" },
+  { id: "tulip", icon: "🌷", name: "チューリップ", category: "植物", readings: ["チューリップ", "はな", "はるのはな"], visualDescription: "一輪のチューリップの絵文字" },
+  { id: "chick", icon: "🐣", name: "ひよこ", category: "動物", readings: ["ひよこ", "ひな", "ベビーバード"], visualDescription: "卵の殻から顔を出したひよこの絵文字" },
+  { id: "ladybug", icon: "🐞", name: "てんとうむし", category: "動物", readings: ["てんとうむし", "レディバード", "むし"], visualDescription: "丸い背中に模様のあるてんとうむしの絵文字" },
+  { id: "carp-streamer", icon: "🎏", name: "こいのぼり", category: "季節", readings: ["こいのぼり", "こどものひ", { display: "端午の節句", reading: "たんごのせっく" }], visualDescription: "竿に泳ぐ鯉の形の吹き流しの絵文字" },
+  { id: "green-leaf", icon: "🍃", name: "わかば", category: "自然", readings: ["はっぱ", "わかば", { display: "新緑", reading: "しんりょく" }, "そよかぜ"], visualDescription: "風に舞う緑の葉の絵文字" },
+  { id: "clover", icon: "☘️", name: "クローバー", category: "植物", readings: ["クローバー", "しろつめくさ", "よつば"], visualDescription: "三枚の葉を持つクローバーの絵文字" },
+  { id: "bicycle", icon: "🚲", name: "じてんしゃ", category: "乗り物", readings: ["じてんしゃ", "サイクル", "チャリ"], visualDescription: "二つの車輪を持つ自転車の絵文字" },
+  { id: "tent", icon: "⛺", name: "テント", category: "日用品", readings: ["テント", "キャンプ", "アウトドア"], visualDescription: "地面に張った三角形のテントの絵文字" },
+
 ];

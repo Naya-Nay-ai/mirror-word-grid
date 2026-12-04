@@ -122,11 +122,11 @@ test("partner replies accept either one copied machine line or exactly one stand
   assert.equal(parseMachineReply("判定:受理｜コード:MWG-ABCDE").ok, false);
 });
 
-test("panel dictionary keeps 142 unique, simple emoji cards with editable reading arrays", () => {
+test("panel dictionary keeps 157 unique, simple emoji cards with editable reading arrays", () => {
   const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
-  assert.equal(PANELS.length, 142);
-  assert.equal(new Set(PANELS.map((panel) => panel.id)).size, 142);
-  assert.equal(new Set(PANELS.map((panel) => panel.icon)).size, 142);
+  assert.equal(PANELS.length, 157);
+  assert.equal(new Set(PANELS.map((panel) => panel.id)).size, 157);
+  assert.equal(new Set(PANELS.map((panel) => panel.icon)).size, 157);
   assert.equal(PANELS.some((panel) => panel.icon.includes("\u200d")), false);
   assert.equal(PANELS.every((panel) => [...segmenter.segment(panel.icon)].length === 1), true);
   assert.equal(PANELS.every((panel) => panel.readings.length > 0), true);
@@ -207,6 +207,33 @@ test("February additions keep reviewed emoji and safe shared preset readings", (
     "heart-gift": ["💝", ["ハート", "ラブ", "ハートギフト", "おくりもの"]],
     "love-letter": ["💌", ["ラブレター", "てがみ", { display: "恋文", reading: "こいぶみ" }]],
     rose: ["🌹", ["ばら", "ローズ", "あかいばら"]],
+  };
+  for (const [id, [icon, readings]] of Object.entries(expected)) {
+    const panel = PANELS.find((item) => item.id === id);
+    assert.equal(panel?.icon, icon);
+    assert.deepEqual(panel?.readings, readings);
+  }
+  assert.equal(PANELS.flatMap((panel) => panel.readings.map(presetReadingValue)).some((reading) => /[んン]$/u.test(reading)), false);
+});
+
+
+test("March through May additions keep reviewed emoji and safe shared preset readings", () => {
+  const expected = {
+    "hina-dolls": ["🎎", ["ひなまつり", { display: "雛人形", reading: "ひなにんぎょう" }, "おひなさま", "ひなかざり"]],
+    peach: ["🍑", ["もも", "ピーチ", "くだもの", "フルーツ", { display: "桃の節句", reading: "もものせっく" }]],
+    dango: ["🍡", ["だんご", "おだんご", { display: "花見団子", reading: "はなみだんご" }, "くしだんご"]],
+    bouquet: ["💐", ["はなたば", "ブーケ", "おはな", "ギフト"]],
+    school: ["🏫", [{ display: "学校", reading: "がっこう" }, "スクール", { display: "校舎", reading: "こうしゃ" }]],
+    backpack: ["🎒", ["リュック", "バックパック", "ランドセル"]],
+    seedling: ["🌱", ["めばえ", "しんめ", "スプラウト", "わかば"]],
+    tulip: ["🌷", ["チューリップ", "はな", "はるのはな"]],
+    chick: ["🐣", ["ひよこ", "ひな", "ベビーバード"]],
+    ladybug: ["🐞", ["てんとうむし", "レディバード", "むし"]],
+    "carp-streamer": ["🎏", ["こいのぼり", "こどものひ", { display: "端午の節句", reading: "たんごのせっく" }]],
+    "green-leaf": ["🍃", ["はっぱ", "わかば", { display: "新緑", reading: "しんりょく" }, "そよかぜ"]],
+    clover: ["☘️", ["クローバー", "しろつめくさ", "よつば"]],
+    bicycle: ["🚲", ["じてんしゃ", "サイクル", "チャリ"]],
+    tent: ["⛺", ["テント", "キャンプ", "アウトドア"]],
   };
   for (const [id, [icon, readings]] of Object.entries(expected)) {
     const panel = PANELS.find((item) => item.id === id);

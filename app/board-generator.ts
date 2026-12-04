@@ -167,6 +167,81 @@ const FEBRUARY_PANEL_IDS = [
   "snowman",
 ] as const;
 
+const MARCH_PANEL_IDS = [
+  "hina-dolls",
+  "peach",
+  "dango",
+  "cherry-blossom",
+  "kimono",
+  "osechi",
+  "sake",
+  "bouquet",
+  "school",
+  "book",
+  "pencil",
+  "camera",
+  "bird",
+  "rabbit",
+  "butterfly",
+  "bee",
+  "strawberry",
+  "teapot",
+  "cake",
+  "present",
+  "umbrella",
+  "rose",
+] as const;
+
+const APRIL_PANEL_IDS = [
+  "cherry-blossom",
+  "dango",
+  "bouquet",
+  "school",
+  "backpack",
+  "book",
+  "pencil",
+  "seedling",
+  "tulip",
+  "chick",
+  "ladybug",
+  "butterfly",
+  "bee",
+  "bird",
+  "rabbit",
+  "strawberry",
+  "salad",
+  "bread",
+  "teapot",
+  "camera",
+  "umbrella",
+  "rainbow",
+] as const;
+
+const MAY_PANEL_IDS = [
+  "carp-streamer",
+  "green-leaf",
+  "clover",
+  "bicycle",
+  "tent",
+  "bouquet",
+  "rose",
+  "present",
+  "rabbit",
+  "bird",
+  "butterfly",
+  "bee",
+  "strawberry",
+  "salad",
+  "bread",
+  "watermelon",
+  "teapot",
+  "camera",
+  "compass",
+  "shoe",
+  "rainbow",
+  "fire",
+] as const;
+
 const EVENT_THEMES: Partial<Record<number, EventTheme>> = {
   10: {
     month: 10,
@@ -229,6 +304,46 @@ const EVENT_THEMES: Partial<Record<number, EventTheme>> = {
       "heart-gift": ["バレンタインデー"],
     },
   },
+  3: {
+    month: 3,
+    label: "ひな祭り・春待ち盤",
+    icon: "🎎",
+    panelIds: MARCH_PANEL_IDS,
+    seasonalRatio: 0.8,
+    availableFrom: "2027-03-01",
+    readingOverrides: {
+      school: [{ display: "卒業式", reading: "そつぎょうしき" }],
+      osechi: [{ display: "ちらし寿司", reading: "ちらしずし" }],
+      sake: [{ display: "白酒", reading: "しろざけ" }],
+    },
+  },
+  4: {
+    month: 4,
+    label: "桜・新生活盤",
+    icon: "🌸",
+    panelIds: APRIL_PANEL_IDS,
+    seasonalRatio: 0.8,
+    availableFrom: "2027-04-01",
+    readingOverrides: {
+      school: [{ display: "入学式", reading: "にゅうがくしき" }],
+      backpack: [{ display: "新学期", reading: "しんがっき" }],
+      book: [{ display: "教科書", reading: "きょうかしょ" }],
+    },
+  },
+  5: {
+    month: 5,
+    label: "こどもの日・新緑盤",
+    icon: "🎏",
+    panelIds: MAY_PANEL_IDS,
+    seasonalRatio: 0.8,
+    availableFrom: "2027-05-01",
+    readingOverrides: {
+      bouquet: [{ display: "母の日", reading: "ははのひ" }],
+      tent: ["ゴールデンウィーク"],
+      bicycle: [{ display: "サイクリング", reading: "サイクリング" }],
+    },
+  },
+
 };
 
 function seededRandom(seed: number) {
