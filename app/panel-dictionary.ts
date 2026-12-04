@@ -170,4 +170,12 @@ export const PANELS: Panel[] = [
   { id: "bicycle", icon: "🚲", name: "じてんしゃ", category: "乗り物", readings: ["じてんしゃ", "サイクル", "チャリ"], visualDescription: "二つの車輪を持つ自転車の絵文字" },
   { id: "tent", icon: "⛺", name: "テント", category: "日用品", readings: ["テント", "キャンプ", "アウトドア"], visualDescription: "地面に張った三角形のテントの絵文字" },
 
+  { id: "rain-cloud", icon: "🌧️", name: "雨雲", category: "自然", readings: ["あめぐも", "あまぐも", "くも", "あめ"], visualDescription: "雨粒を落としている雲の絵文字" },
+  { id: "snail", icon: "🐌", name: "かたつむり", category: "動物", readings: ["かたつむり", "でんでんむし"], visualDescription: "殻を背負って進むかたつむりの絵文字" },
+  { id: "wedding", icon: "💒", name: "結婚式場", category: "場所", readings: [{ display: "結婚式場", reading: "けっこんしきじょう" }, { display: "結婚式", reading: "けっこんしき" }, "ウェディング", "ブライダル"], visualDescription: "ハートが付いた結婚式場の建物の絵文字" },
+  { id: "church", icon: "⛪", name: "教会", category: "場所", readings: [{ display: "教会", reading: "きょうかい" }, "チャペル"], visualDescription: "十字架の付いた教会の建物の絵文字" },
+  { id: "bride", icon: "👰", name: "花嫁", category: "人物", readings: ["はなよめ", "ブライド"], visualDescription: "ベールを身につけた花嫁の絵文字" },
+  { id: "groom", icon: "🤵", name: "花婿", category: "人物", readings: ["はなむこ", "グルーム"], visualDescription: "礼装を身につけた花婿の絵文字" },
+  { id: "dove", icon: "🕊️", name: "はと", category: "動物", readings: ["はと", "しろいとり", "へいわ"], visualDescription: "羽を広げて飛ぶ白いはとの絵文字" },
+
 ];
