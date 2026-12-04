@@ -122,11 +122,11 @@ test("partner replies accept either one copied machine line or exactly one stand
   assert.equal(parseMachineReply("判定:受理｜コード:MWG-ABCDE").ok, false);
 });
 
-test("panel dictionary keeps 157 unique, simple emoji cards with editable reading arrays", () => {
+test("panel dictionary keeps 164 unique, simple emoji cards with editable reading arrays", () => {
   const segmenter = new Intl.Segmenter("ja", { granularity: "grapheme" });
-  assert.equal(PANELS.length, 157);
-  assert.equal(new Set(PANELS.map((panel) => panel.id)).size, 157);
-  assert.equal(new Set(PANELS.map((panel) => panel.icon)).size, 157);
+  assert.equal(PANELS.length, 164);
+  assert.equal(new Set(PANELS.map((panel) => panel.id)).size, 164);
+  assert.equal(new Set(PANELS.map((panel) => panel.icon)).size, 164);
   assert.equal(PANELS.some((panel) => panel.icon.includes("\u200d")), false);
   assert.equal(PANELS.every((panel) => [...segmenter.segment(panel.icon)].length === 1), true);
   assert.equal(PANELS.every((panel) => panel.readings.length > 0), true);
@@ -234,6 +234,24 @@ test("March through May additions keep reviewed emoji and safe shared preset rea
     clover: ["☘️", ["クローバー", "しろつめくさ", "よつば"]],
     bicycle: ["🚲", ["じてんしゃ", "サイクル", "チャリ"]],
     tent: ["⛺", ["テント", "キャンプ", "アウトドア"]],
+  };
+  for (const [id, [icon, readings]] of Object.entries(expected)) {
+    const panel = PANELS.find((item) => item.id === id);
+    assert.equal(panel?.icon, icon);
+    assert.deepEqual(panel?.readings, readings);
+  }
+  assert.equal(PANELS.flatMap((panel) => panel.readings.map(presetReadingValue)).some((reading) => /[んン]$/u.test(reading)), false);
+});
+
+test("June additions keep reviewed emoji and safe shared preset readings", () => {
+  const expected = {
+    "rain-cloud": ["🌧️", ["あめぐも", "あまぐも", "くも", "あめ"]],
+    snail: ["🐌", ["かたつむり", "でんでんむし"]],
+    wedding: ["💒", [{ display: "結婚式場", reading: "けっこんしきじょう" }, { display: "結婚式", reading: "けっこんしき" }, "ウェディング", "ブライダル"]],
+    church: ["⛪", [{ display: "教会", reading: "きょうかい" }, "チャペル"]],
+    bride: ["👰", ["はなよめ", "ブライド"]],
+    groom: ["🤵", ["はなむこ", "グルーム"]],
+    dove: ["🕊️", ["はと", "しろいとり", "へいわ"]],
   };
   for (const [id, [icon, readings]] of Object.entries(expected)) {
     const panel = PANELS.find((item) => item.id === id);
