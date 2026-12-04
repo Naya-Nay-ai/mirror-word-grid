@@ -242,6 +242,31 @@ const MAY_PANEL_IDS = [
   "fire",
 ] as const;
 
+const JUNE_PANEL_IDS = [
+  "umbrella",
+  "rain-cloud",
+  "rainbow",
+  "frog-prince",
+  "snail",
+  "bubble",
+  "green-leaf",
+  "teapot",
+  "book",
+  "wedding",
+  "church",
+  "bride",
+  "groom",
+  "ring",
+  "couple",
+  "bouquet",
+  "birthday-cake",
+  "present",
+  "rose",
+  "camera",
+  "candle",
+  "dove",
+] as const;
+
 const EVENT_THEMES: Partial<Record<number, EventTheme>> = {
   10: {
     month: 10,
@@ -341,6 +366,23 @@ const EVENT_THEMES: Partial<Record<number, EventTheme>> = {
       bouquet: [{ display: "母の日", reading: "ははのひ" }],
       tent: ["ゴールデンウィーク"],
       bicycle: [{ display: "サイクリング", reading: "サイクリング" }],
+    },
+  },
+  6: {
+    month: 6,
+    label: "梅雨・ジューンブライド盤",
+    icon: "☔",
+    panelIds: JUNE_PANEL_IDS,
+    seasonalRatio: 0.8,
+    availableFrom: "2027-06-01",
+    readingOverrides: {
+      rainbow: [{ display: "雨上がり", reading: "あめあがり" }],
+      wedding: ["ジューンブライド"],
+      ring: [{ display: "結婚指輪", reading: "けっこんゆびわ" }],
+      bouquet: ["ブーケトス"],
+      "birthday-cake": ["ウェディングケーキ"],
+      camera: [{ display: "記念撮影", reading: "きねんさつえい" }],
+      dove: [{ display: "祝福", reading: "しゅくふく" }],
     },
   },
 
